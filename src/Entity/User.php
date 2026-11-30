@@ -120,12 +120,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function initPassword(UserPasswordHasherInterface $hasher): static
     {
-        if (empty($this->getPlainPassword()))
+        $plainPassword = $this->getPlainPassword();
+        if (empty($plainPassword)) {
             return $this;
+        }
 
-        $this->setPassword($hasher->hashPassword(
-            $this, $this->getPlainPassword()
-        ));
+        $this->setPassword($hasher->hashPassword($this, $plainPassword));
 
         return $this;
     }
