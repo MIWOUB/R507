@@ -43,6 +43,7 @@ final class MainController extends AbstractController
     }
 
     #[Route('', name: 'index')]
+    #[Route('/contact', name: 'contact')]
     public function index(Request $request, EntityManagerInterface $em): Response
     {
         $contact = new Contact();
