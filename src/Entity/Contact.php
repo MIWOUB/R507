@@ -27,7 +27,7 @@ class Contact
     private ?\DateTimeImmutable $createdAt = null;
 
     #[ORM\Column(length: 20)]
-    private ?string $status = null;
+    private string $status = 'new';
 
     public function getId(): ?int
     {
@@ -82,7 +82,7 @@ class Contact
         return $this;
     }
 
-    public function getStatus(): ?string
+    public function getStatus(): string
     {
         return $this->status;
     }
